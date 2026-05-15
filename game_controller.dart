@@ -107,7 +107,7 @@ class GameController extends GetxController {
 
     countdownTimer?.cancel();
     countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!isPaused.value && !isGameOver.value) {
+      if (!isPaused.value && !isGameOver.value && currentSlope != 0) {
         time.value++;
         if (isInvincible.value) {
           playerInvincible();
@@ -117,7 +117,7 @@ class GameController extends GetxController {
 
     spawnTimer?.cancel();
     spawnTimer = Timer.periodic(const Duration(seconds: 2), (_) {
-      if (!isPaused.value && !isGameOver.value) {
+      if (!isPaused.value && !isGameOver.value && currentSlope != 0) {
         spawnItem();
       }
     });
@@ -162,7 +162,11 @@ class GameController extends GetxController {
     double volume = minVolume + ((maxVolume - minVolume) * tiltRatio);
     bgmController?.setVolume(volume);
 
-    gameSpeed = 2.0 + ((maxGameSpeed - 2.0) * tiltRatio);
+    if (currentSlope == 0.0) {
+      gameSpeed = 0;
+    } else {
+      gameSpeed = 2.0 + ((maxGameSpeed - 2.0) * tiltRatio);
+    }
 
     final double playerHeight = 80;
     final double playerWidth = 80;
